@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple and modern todo list application.">
+  <title>My Todo List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My Todo List home">
+        <span class="brand-icon" aria-hidden="true">✓</span>
+        <span>My Todo List</span>
+      </a>
+      <div class="today">
+        <span class="today-label">TODAY</span>
+        <time id="current-date"></time>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+          <h1>Stay focused. Get things done.</h1>
+          <p class="welcome-text">Keep track of your homework and daily tasks in one place.</p>
+        </div>
+        <div class="welcome-mark" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon purple">▤</span><span class="stat-label">Total tasks</span></div>
+          <p class="stat-number" id="total-count">0</p>
+          <p class="stat-note">All your tasks</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-label">Completed</span></div>
+          <p class="stat-number" id="completed-count">0</p>
+          <p class="stat-note">Tasks finished</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon orange">◷</span><span class="stat-label">Pending</span></div>
+          <p class="stat-number" id="pending-count">0</p>
+          <p class="stat-note">Still to do</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <aside class="panel add-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MAKE A PLAN</p>
+              <h2 id="form-heading">Add a new task</h2>
+            </div>
+            <span class="heading-icon" aria-hidden="true">＋</span>
+          </div>
+          <form id="task-form">
+            <label for="task-title">Task title <span class="required">*</span></label>
+            <input id="task-title" name="title" type="text" maxlength="100"
+                   placeholder="e.g. Finish JavaScript homework" required>
+            <label for="task-description">Description <span class="optional">(optional)</span></label>
+            <textarea id="task-description" name="description" rows="4" maxlength="300"
+                      placeholder="Add a few details about this task..."></textarea>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="form-actions">
+              <button class="button button-primary" id="submit-button" type="submit">＋ Add Task</button>
+              <button class="button button-quiet hidden" id="cancel-edit" type="button">Cancel</button>
+            </div>
+          </form>
+          <div class="tip"><span aria-hidden="true">💡</span><p><strong>Small tip</strong><br>Break big homework into smaller tasks to stay on track.</p></div>
+        </aside>
+
+        <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+          <div class="tasks-header">
+            <div>
+              <p class="eyebrow">YOUR SCHEDULE</p>
+              <h2 id="tasks-heading">My tasks</h2>
+            </div>
+            <span class="task-total" id="visible-count">0 tasks</span>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter tasks">
+            <button class="filter-button active" data-filter="all" type="button">All Tasks</button>
+            <button class="filter-button" data-filter="pending" type="button">Pending</button>
+            <button class="filter-button" data-filter="completed" type="button">Completed</button>
+          </div>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+        </section>
+      </section>
+      <footer class="footer">Made for learning · My Todo List</footer>
+    </main>
+  </div>
+</body>
+</html>
